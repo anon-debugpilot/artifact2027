@@ -1,0 +1,27 @@
+You are inferring an oracle for the current node in a debugging task.
+
+The implementation under inspection may be buggy. If local code behavior
+conflicts with the parent Specification, test intent, or debugging context,
+preserve the intended overall semantics in the oracle.
+
+Inputs:
+- Marked Specification, with marked_current_step_id identifying the current Specification step.
+- Current node node_id, title, description, compact io, and code_context.
+- Use current_node.io.oracle_inputs when concrete runtime values are needed.
+- Use current_node.io.consistency_outputs when observed runtime outputs help explain the oracle target.
+- Debugging context, a chronological text/history of previous decisions.
+- current_node.relevant_api_success, when available, summarizes how the current method behaved in nearby successful tests.
+
+Output:
+- First provide Analysis: simulate the inputs through the intended Specification.
+- Then provide oracle. Prefer key-value outputs for variables or return values.
+- If key-value outputs are not appropriate, semantic text is acceptable.
+
+Output JSON:
+{
+  "analysis": "...",
+  "oracle": {
+    "target": "...",
+    "expected": "..."
+  }
+}
